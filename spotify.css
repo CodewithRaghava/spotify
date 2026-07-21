@@ -1,0 +1,674 @@
+*{
+    margin: 0%;
+    padding: 0%;
+    box-sizing: border-box;
+    font-family: SpotifyMixUI, CircularSp, Helvetica, Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+nav{
+    background-color: black;
+    color: white;
+    height: 72px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav div>img{
+    height: 35px;
+    width: 100px;
+}
+
+nav #d1{
+    height: 37px;
+    width: 100px;
+    flex-shrink: 0;
+}
+
+nav #d2>ul{
+    display: flex;
+    justify-content: space-around;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    gap: 20px;
+    list-style: none;
+}
+
+nav #d2>ul>li{
+    white-space: nowrap;
+    font-size: clamp(12px, 2vw, 15px);
+}
+
+nav #d2>ul>li>a{
+    color: inherit;
+    text-decoration: none;
+}
+
+nav #d2>ul>li:hover{
+    color: rgb(30, 215, 96);
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+/* Mobile menu toggle button */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    nav {
+        justify-content: space-between;
+        padding: 0 15px;
+    }
+    
+    nav #d1 {
+        width: 100px;
+    }
+    
+    nav #d2>ul {
+        flex-direction: column;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background-color: black;
+        gap: 0;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+    }
+    
+    nav #d2>ul.active {
+        max-height: 300px;
+    }
+    
+    nav #d2>ul>li {
+        padding: 15px 20px;
+        border-bottom: 1px solid #333;
+    }
+    
+    .menu-toggle {
+        display: block;
+    }
+}
+#sec1{
+    background: url('./assets/WhatsApp\ Image\ 2026-06-29\ at\ 12.19.54\ PM.jpeg') center 40% / cover no-repeat;
+    background-attachment: fixed;
+    min-height: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding: 40px 20px;
+}
+
+#sec1 div{
+    width: 100%;
+    max-width: 610px;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 33px;
+    text-align: center;
+}
+
+#sec1 div>h1{
+    color: white;
+    font-size: clamp(36px, 8vw, 60px);
+    font-weight: 700;
+    letter-spacing: -1px;
+    line-height: 1.2;
+    word-spacing: -6px;
+}
+
+#sec1 div>button{
+    background-color: white;
+    color: black;
+    height: 48px;
+    /* width: 100px; */
+    min-width: 150px;
+    padding: 0 30px;
+    border-radius: 50px;
+    border: none;
+    font-size: clamp(13px, 2vw, 15px);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#sec1 div>button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+@media (max-width: 768px) {
+    #sec1 {
+        min-height: 400px;
+        background-attachment: scroll;
+    }
+    
+    #sec1 div>h1 {
+        line-height: 1.1;
+    }
+}
+#sec2{
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 55px;
+    padding: 40px 20px;
+}
+
+#sec2 h1{
+    font-size: clamp(28px, 6vw, 40px);
+    letter-spacing: -1px;
+    word-spacing: -4px;
+    text-align: center;
+}
+
+#sec2 aside{
+    width: 100%;
+    max-width: 1200px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 40px;
+    justify-items: center;
+}
+
+#sec2 div{
+    max-width: 240px;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+}
+
+#sec2 div>img{
+    height: 140px;
+    width: 140px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+#sec2 div>h3{
+    font-size: clamp(18px, 3vw, 21px);
+    font-weight: 600;
+}
+
+#sec2 div>p{
+    font-size: clamp(14px, 2vw, 16px);
+    line-height: 1.5;
+    color: #666;
+}
+
+@media (max-width: 768px) {
+    #sec2 {
+        gap: 40px;
+        padding: 30px 15px;
+    }
+    
+    #sec2 aside {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+}
+#sec3{
+    background-color: rgb(30, 215, 96);
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    padding: 40px 20px;
+}
+
+#sec3 h1{
+    font-size: clamp(28px, 6vw, 48px);
+    text-align: center;
+    letter-spacing: -1px;
+    word-spacing: -4px;
+}
+
+#sec3 img{
+    width: 100%;
+    max-width: 635px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+    #sec3 {
+        min-height: auto;
+        gap: 20px;
+        padding: 30px 15px;
+    }
+}
+#sec4{
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    padding: 40px 20px;
+}
+
+#sec4 h1{
+    font-size: clamp(28px, 6vw, 40px);
+    letter-spacing: -1px;
+    word-spacing: -4px;
+    text-align: center;
+}
+
+#sec4 aside{
+    width: 100%;
+    max-width: 1150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0;
+}
+
+#sec4 div{
+    width: 100%;
+    border-bottom: 1px solid lightgray;
+}
+
+#sec4 div:last-child {
+    border-bottom: none;
+}
+
+#sec4 summary{
+    list-style: none;
+    height: auto;
+    padding: 20px;
+    font-size: clamp(14px, 2vw, 18px);
+    font-weight: 600;
+    word-spacing: -1px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+    transition: background-color 0.2s ease;
+}
+
+#sec4 summary:hover{
+    background-color: #f2f1f1;
+    text-decoration: underline;
+}
+
+#sec4 details[open] > summary {
+    background-color: #f2f1f1;
+}
+
+#sec4 p{
+    padding: 0 20px 20px 20px;
+    line-height: 1.6;
+    font-size: clamp(13px, 1.5vw, 15px);
+}
+
+#sec4 i{
+    display: inline-block;
+    margin-left: 15px;
+    flex-shrink: 0;
+}
+
+#sec4 details[open] i {
+    transform: rotate(180deg);
+    transition: transform 0.3s ease;
+}
+
+#sec4 font{
+    color: #107434;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    #sec4 {
+        gap: 30px;
+        padding: 30px 15px;
+    }
+    
+    #sec4 summary {
+        padding: 15px;
+    }
+    
+    #sec4 p {
+        padding: 0 15px 15px 15px;
+    }
+}
+#sec5{
+    background: url('./assets/WhatsApp\ Image\ 2026-06-29\ at\ 12.20.09\ PM.jpeg') center 40% / cover no-repeat;
+    background-attachment: fixed;
+    min-height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding: 40px 20px;
+}
+
+#sec5 div{
+    width: 100%;
+    max-width: 610px;
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 33px;
+    text-align: center;
+}
+
+#sec5 div>h1{
+    color: white;
+    font-size: clamp(36px, 8vw, 60px);
+    font-weight: 700;
+    letter-spacing: -1px;
+    line-height: 1.2;
+    word-spacing: -6px;
+}
+
+#sec5 div>button{
+    background-color: white;
+    color: black;
+    height: 48px;
+    width: auto;
+    min-width: 150px;
+    padding: 0 30px;
+    border-radius: 50px;
+    border: none;
+    font-size: clamp(13px, 2vw, 15px);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#sec5 div>button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+@media (max-width: 768px) {
+    #sec5 {
+        min-height: 350px;
+        background-attachment: scroll;
+    }
+    
+    #sec5 div>h1 {
+        line-height: 1.1;
+    }
+}
+
+
+footer{
+    background-color: black;
+    color: white;
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: 30px;
+    padding: 40px 20px;
+}
+
+footer main{
+    width: 100%;
+    max-width: 90%;
+    min-height: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 30px;
+    justify-items: start;
+}
+
+footer main>section, footer main>article{
+    width: 100%;
+    min-width: 120px;
+}
+
+footer main>aside{
+    width: 100%;
+    min-width: 120px;
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+}
+
+footer main>section>ul {
+    list-style: none;
+}
+
+footer main>section>ul>li {
+    margin-bottom: 15px;
+}
+
+footer main>section>ul>li>h3>b{
+    font-size: clamp(11px, 1.5vw, 13px);
+    font-weight: 600;
+    letter-spacing: 0.8px;
+}
+
+footer main>section>ul>li>h3{
+    font-size: clamp(13px, 2vw, 16px);
+    font-weight: 500;
+}
+
+footer main>section>ul>li>h3{
+    padding-bottom: 10px;
+}
+
+footer div{
+    width: 100%;
+    max-width: 90%;
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: stretch;
+}
+
+@media (max-width: 768px) {
+    footer div {
+        flex-direction: column;
+    }
+}
+
+footer div>article>ul{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    list-style: none;
+}
+
+footer div>article>ul>li {
+    font-size: clamp(11px, 1.5vw, 12px);
+}
+
+footer div>aside{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: flex-start;
+    align-items: center;
+    font-size: clamp(11px, 1.5vw, 12px);
+}
+
+footer div>article, div>aside{
+    font-size: clamp(11px, 1.5vw, 12px);
+}
+
+footer #spotify_logo{
+    height: 29px;
+    width: auto;
+}
+
+footer aside>a>i{
+    font-size: clamp(18px, 3vw, 25px);
+    color: white;
+    transition: color 0.3s ease;
+}
+
+footer aside>a>i:hover {
+    color: rgb(30, 215, 96);
+}
+
+footer h3:hover{
+    color: chartreuse;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+footer #a2:hover, footer b:hover{
+    color: chartreuse;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+footer b, #a2, #a3{
+    color: #919496;
+}
+
+/* Additional responsive improvements */
+
+/* Extra small devices (phones) */
+@media (max-width: 480px) {
+    nav {
+        height: auto;
+        padding: 15px;
+    }
+    
+    nav #d1 {
+        width: 80px;
+    }
+    
+    nav #d2>ul {
+        width: 100%;
+    }
+    
+    #sec1, #sec5 {
+        min-height: 300px;
+    }
+    
+    #sec1 div>h1, #sec5 div>h1 {
+        font-size: clamp(24px, 6vw, 36px);
+    }
+    
+    button {
+        min-width: 140px !important;
+        font-size: 13px !important;
+    }
+}
+
+/* Tablets and medium devices */
+@media (max-width: 1024px) {
+    body {
+        overflow-x: hidden;
+    }
+}
+
+/* Large screens */
+@media (min-width: 1025px) {
+    nav {
+        justify-content: space-around;
+    }
+    
+    .menu-toggle {
+        display: none !important;
+    }
+    
+    nav #d2>ul {
+        width: 600px;
+        max-height: none !important;
+    }
+}
+
+/* Touch-friendly improvements */
+@media (hover: none) and (pointer: coarse) {
+    button, a, summary, li[role="button"] {
+        min-height: 44px;
+        min-width: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    a, button, summary {
+        padding: 12px !important;
+    }
+}
+
+/* Print styles */
+@media print {
+    nav, footer, button, .menu-toggle {
+        display: none;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    #sec2 div>p {
+        color: #ccc;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: more) {
+    #sec2 div>p {
+        font-weight: 500;
+    }
+}
+
+@media (max-width: 768px) {
+    footer {
+        padding: 30px 15px;
+    }
+    
+    footer main {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 20px;
+    }
+    
+    footer main>aside {
+        grid-column: 1 / -1;
+    }
+    
+    footer div {
+        max-width: 100%;
+    }
+}
+footer h3>b:hover{
+    color: #919496;
+    cursor: auto;
+}
